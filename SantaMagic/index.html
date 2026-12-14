@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SantaMagic — The Ultimate Cinematic Christmas Experience</title>
+  <meta name="description" content="Enter Santa's Magical Christmas World — a cinematic midnight Christmas experience featuring Santa's 3D sleigh & eight reindeer, live countdown, enchanted village, interactive tree, gifts, wishes, and festive music." />
+
+  <!-- Elegant Editorial & Display Typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <!-- Global Background Sky, Stars, Snowfall & Golden Particles Canvas -->
+  <canvas id="global-sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Golden Cursor Trail Canvas -->
+  <canvas id="cursor-magic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Full-Screen Celebration & Confetti Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       CINEMATIC OPENING EXPERIENCE (Played once per session; replayable)
+       ======================================================================= -->
+  <div id="cinematic-intro" class="cinematic-intro hidden" role="dialog" aria-modal="true" aria-labelledby="intro-title-main">
+    <div class="intro-backdrop" aria-hidden="true"></div>
+    <div class="intro-aurora" aria-hidden="true"></div>
+    <div class="intro-moon-wrap" aria-hidden="true">
+      <div class="intro-moon-halo"></div>
+      <div class="intro-moon"></div>
+    </div>
+    <div class="intro-forest" aria-hidden="true"></div>
+    <div class="intro-bokeh" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Dedicated Snowfall & Golden Magic Particles for Intro -->
+    <canvas id="intro-snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Movie-Quality 3D Portrait Santa Claus (Smiles & Waves) -->
+   <img
+    src="assets/images/santa1.jpg"
+    id="intro-santa-image"
+    alt="Santa Claus smiling in a magical Christmas setting"
+/>
+
+    <!-- Top-Right Skip Intro Control -->
+    <button type="button" id="skip-intro-btn" class="skip-intro-btn">
+      <span>Skip Intro</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 4l10 8-10 8V4zM19 5v14" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Greeting Choreography & Entry CTA -->
+    <div class="intro-overlay-content container">
+      <div class="intro-greeting-card">
+        <p class="intro-eyebrow">A Midnight Message From The North Pole</p>
+        <h2 id="intro-title-main" class="intro-greeting-title">MERRY CHRISTMAS</h2>
+        <p class="intro-greeting-sub">AND A VERY HAPPY NEW YEAR!</p>
+        <p class="intro-greeting-msg">
+          &ldquo;May your days be filled with love, laughter, happiness, and endless Christmas magic.&rdquo;
+        </p>
+
+        <div class="intro-actions">
+          <button type="button" id="enter-world-btn" class="btn-primary-gold btn-large">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span>ENTER THE CHRISTMAS WORLD</span>
+          </button>
+          <button type="button" id="hear-santa-btn" class="btn-ghost-gold">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+            </svg>
+            <span>Hear Santa &amp; Music</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transparent Glassmorphic Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <a href="#hero" class="brand-logo" aria-label="SantaMagic Home">
+        <span class="brand-star" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M16 2L19.5 11.8L29.5 12.2L21.6 18.4L24.4 28.2L16 22.4L7.6 28.2L10.4 18.4L2.5 12.2L12.5 11.8L16 2Z" fill="url(#navStarGrad)" />
+            <defs>
+              <linearGradient id="navStarGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF4CC" />
+                <stop offset="50%" stop-color="#E6C57A" />
+                <stop offset="100%" stop-color="#B88933" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Santa<span class="gold-accent">Magic</span></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#countdown" class="nav-link" data-section="countdown">Countdown</a></li>
+        <li><a href="#village" class="nav-link" data-section="village">Christmas Village</a></li>
+        <li><a href="#tree" class="nav-link" data-section="tree">Christmas Tree</a></li>
+        <li><a href="#gifts" class="nav-link" data-section="gifts">Gifts</a></li>
+        <li><a href="#wishes" class="nav-link" data-section="wishes">Wishes</a></li>
+        <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: HERO – ENTER THE CHRISTMAS WORLD
+         ===================================================================== -->
+    <section id="hero" class="hero-section" aria-label="Welcome to Santa's Magical Christmas World">
+      <!-- Atmospheric Night Layers -->
+      <div class="hero-sky-glow" aria-hidden="true"></div>
+      <div class="hero-aurora" aria-hidden="true"></div>
+
+      <!-- Realistic Glowing Full Moon -->
+      <div class="hero-moon-wrap" aria-hidden="true">
+        <div class="hero-moon-halo"></div>
+        <div class="hero-moon">
+          <div class="moon-crater crater-1"></div>
+          <div class="moon-crater crater-2"></div>
+          <div class="moon-crater crater-3"></div>
+          <div class="moon-crater crater-4"></div>
+        </div>
+      </div>
+
+      <!-- Snow-Covered Mountains Silhouette & Lighting -->
+      <div class="hero-mountains" aria-hidden="true">
+        <svg viewBox="0 0 1440 420" preserveAspectRatio="none" class="mountains-svg">
+          <defs>
+            <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#172d58" />
+              <stop offset="100%" stop-color="#071329" />
+            </linearGradient>
+            <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#102544" />
+              <stop offset="100%" stop-color="#040d1d" />
+            </linearGradient>
+            <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e9f1ff" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#7ca0d0" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <!-- Far Peaks -->
+          <path d="M0 320 L140 160 L290 255 L470 115 L640 245 L830 130 L1010 235 L1190 95 L1360 220 L1440 175 L1440 420 L0 420 Z" fill="url(#mtnBack)" />
+          <!-- Moonlit Snow Ridges on Far Peaks -->
+          <path d="M470 115 L525 162 L490 158 L470 185 L442 152 Z" fill="url(#snowCap)" />
+          <path d="M830 130 L885 172 L850 170 L830 198 L798 168 Z" fill="url(#snowCap)" />
+          <path d="M1190 95 L1255 150 L1218 145 L1195 178 L1155 142 Z" fill="url(#snowCap)" />
+          <path d="M140 160 L188 198 L158 196 L140 218 L112 190 Z" fill="url(#snowCap)" />
+          <!-- Closer Foothills -->
+          <path d="M0 355 L180 265 L360 330 L560 235 L760 318 L960 250 L1140 325 L1320 260 L1440 310 L1440 420 L0 420 Z" fill="url(#mtnMid)" />
+        </svg>
+      </div>
+
+      <!-- Distant Glowing Christmas Village Skyline -->
+      <div class="hero-distant-village" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="distant-village-svg">
+          <g fill="#061224">
+            <path d="M680 120 L710 92 L740 120 V160 H680 Z" />
+            <path d="M750 110 L785 78 L820 110 V160 H750 Z" />
+            <path d="M835 95 L852 45 L869 95 V160 H835 Z" />
+            <path d="M880 118 L915 88 L950 118 V160 H880 Z" />
+            <path d="M962 122 L995 95 L1028 122 V160 H962 Z" />
+            <path d="M1045 115 L1075 88 L1105 115 V160 H1045 Z" />
+            <path d="M580 124 L615 96 L650 124 V160 H580 Z" />
+          </g>
+          <!-- Warm glowing distant windows -->
+          <g fill="#ffcf75" filter="drop-shadow(0 0 6px rgba(255,205,100,0.9))">
+            <rect x="703" y="128" width="12" height="14" rx="1" />
+            <rect x="772" y="120" width="10" height="14" rx="1" />
+            <rect x="790" y="120" width="10" height="14" rx="1" />
+            <rect x="847" y="102" width="10" height="18" rx="4" />
+            <rect x="900" y="126" width="12" height="13" rx="1" />
+            <rect x="920" y="126" width="10" height="13" rx="1" />
+            <rect x="988" y="128" width="13" height="12" rx="1" />
+            <rect x="1068" y="124" width="12" height="14" rx="1" />
+            <rect x="608" y="130" width="12" height="12" rx="1" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground Snow-Covered Pine Silhouettes -->
+      <div class="hero-pines hero-pines-left" aria-hidden="true"></div>
+      <div class="hero-pines hero-pines-right" aria-hidden="true"></div>
+
+      <!-- Atmospheric Ground Mist / Fog -->
+      <div class="hero-fog hero-fog-1" aria-hidden="true"></div>
+      <div class="hero-fog hero-fog-2" aria-hidden="true"></div>
+
+      <!-- Three.js Real-Time 3D Santa Claus, Ornate Sleigh & Eight Articulated Reindeer -->
+      <canvas id="santa-webgl-canvas" aria-label="3D animation of Santa Claus in his sleigh pulled by eight reindeer flying across the starry night sky"></canvas>
+
+      <!-- Hero Content (Positioned safely below Santa's flight corridor) -->
+      <div class="hero-content container">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>Cinematic Midnight Christmas Experience</span>
+        </div>
+        <h1 class="hero-title">Welcome to Santa's Magical Christmas World</h1>
+        <p class="hero-subtitle">Where every snowfall brings a little magic.</p>
+        <div class="hero-actions">
+          <button type="button" id="enter-magic-btn" class="btn-primary-gold">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">ENTER THE MAGIC</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" id="replay-santa-btn" class="btn-ghost-gold" title="Summon Santa's sleigh pass">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8L12 3z" />
+            </svg>
+            <span>Summon Sleigh Pass</span>
+          </button>
+          <button type="button" id="replay-intro-btn" class="btn-ghost-gold" title="Replay Santa's opening greeting">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Replay Intro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-line"></span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: INTERACTIVE CHRISTMAS COUNTDOWN
+         ===================================================================== -->
+    <section id="countdown" class="section countdown-section" aria-labelledby="countdown-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Midnight Solstices &amp; Starlight</span>
+          <h2 id="countdown-heading" class="section-title">The Magic Begins In...</h2>
+          <p class="section-lead" id="countdown-target-label">Counting every enchanted second until December 25</p>
+        </div>
+
+        <div class="countdown-grid gs-reveal" id="countdown-grid">
+          <div class="countdown-card glass-gold">
+            <div class="countdown-value-wrap">
+              <span class="countdown-value" id="cd-days">00</span>
+            </div>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-card glass-gold">
+            <div class="countdown-value-wrap">
+              <span class="countdown-value" id="cd-hours">00</span>
+            </div>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-card glass-gold">
+            <div class="countdown-value-wrap">
+              <span class="countdown-value" id="cd-minutes">00</span>
+            </div>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <div class="countdown-card glass-gold">
+            <div class="countdown-value-wrap">
+              <span class="countdown-value" id="cd-seconds">00</span>
+            </div>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Shown automatically when December 25 arrives -->
+        <div class="christmas-arrived-banner glass-gold hidden" id="christmas-arrived-banner" role="status">
+          <div class="arrived-star" aria-hidden="true">✦</div>
+          <h3>Christmas Day Has Arrived!</h3>
+          <p>May the skies shimmer with peace, wonder, and golden joy for you and everyone you love.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: MAGICAL CHRISTMAS VILLAGE
+         ===================================================================== -->
+    <section id="village" class="section village-section" aria-labelledby="village-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Lanterns in the Alpine Snow</span>
+          <h2 id="village-heading" class="section-title">The Midnight Christmas Village</h2>
+          <p class="section-lead">Explore the quiet snow-draped valley. Click any cottage to illuminate its hearth and uncover its story.</p>
+        </div>
+      </div>
+
+      <div class="village-stage-wrap">
+        <div class="village-stage" id="village-scene">
+          <!-- Parallax Layer 1: Starry sky & crescent shimmer -->
+          <div class="village-layer village-sky" data-parallax="0.08" aria-hidden="true">
+            <div class="village-moon-glow"></div>
+            <canvas id="village-stars-canvas"></canvas>
+          </div>
+
+          <!-- Parallax Layer 2: Distant snowy peaks & alpine pines -->
+          <div class="village-layer village-backdrop" data-parallax="0.18" aria-hidden="true">
+            <svg viewBox="0 0 1440 360" preserveAspectRatio="none" class="village-hills-svg">
+              <path d="M0 240 Q220 140 440 220 T880 190 T1440 230 L1440 360 L0 360 Z" fill="#091a34" />
+              <path d="M0 280 Q320 205 640 270 T1200 240 L1440 275 L1440 360 L0 360 Z" fill="#0b2438" />
+            </svg>
+          </div>
+
+          <!-- Parallax Layer 3: Village Houses, Chapel, Trees, Lamps & Smoke -->
+          <div class="village-layer village-main" data-parallax="0.05" id="village-houses-container">
+            <!-- Populated cleanly by js/village.js with interactive cottages, street lamps, chimney smoke, string lights, snowy paths -->
+          </div>
+
+          <!-- Snowy Foreground Path -->
+          <div class="village-snow-ground" aria-hidden="true"></div>
+        </div>
+
+        <!-- Village Story Toast / Popover -->
+        <div class="village-story-card glass-gold" id="village-story-card" aria-live="polite">
+          <span class="story-tag" id="village-story-tag">Alpine Quarter</span>
+          <h3 id="village-story-title">Lantern-Lit Quietude</h3>
+          <p id="village-story-text">Click a warm cottage window or the village clock tower to hear its Christmas tale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: INTERACTIVE CHRISTMAS TREE
+         ===================================================================== -->
+    <section id="tree" class="section tree-section" aria-labelledby="tree-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Heart of the Midnight Square</span>
+          <h2 id="tree-heading" class="section-title">The Enchanted Christmas Tree</h2>
+          <p class="section-lead">Click the golden star, tap each ornament for a unique surprise, or illuminate the entire evergreen.</p>
+        </div>
+
+        <div class="tree-layout">
+          <div class="tree-stage glass-subtle gs-reveal" id="christmas-tree-stage">
+            <div class="tree-aura" id="tree-aura" aria-hidden="true"></div>
+            <canvas id="tree-sparkle-canvas" aria-hidden="true"></canvas>
+            <!-- High-detail interactive SVG Christmas tree injected and bound by js/tree.js -->
+            <div id="tree-svg-host" class="tree-svg-host"></div>
+          </div>
+
+          <div class="tree-controls-panel glass-gold gs-reveal">
+            <div class="tree-panel-top">
+              <span class="panel-badge" id="ornament-counter">0 / 10 Ornaments Awakened</span>
+              <h3>Tree Enchantments</h3>
+              <p>Every glass bauble holds a distinct festive charm, harmonic chime, and visual surprise. Tap the star crowning the tree for a golden burst.</p>
+            </div>
+
+            <div class="tree-action-buttons">
+              <button type="button" id="light-up-tree-btn" class="btn-primary-gold full-width">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span>Light Up the Tree</span>
+              </button>
+              <button type="button" id="sparkle-star-btn" class="btn-ghost-gold full-width">
+                <span>Awaken the Golden Star</span>
+              </button>
+            </div>
+
+            <div class="ornament-inspector" id="ornament-inspector" aria-live="polite">
+              <div class="inspector-icon" id="inspector-icon" aria-hidden="true">✦</div>
+              <div>
+                <h4 id="inspector-title">Select an Ornament</h4>
+                <p id="inspector-desc">Click any ornament on the tree or the golden star topper to reveal its winter blessing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: CHRISTMAS GIFT SURPRISES
+         ===================================================================== -->
+    <section id="gifts" class="section gifts-section" aria-labelledby="gifts-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Wrapped in Velvet &amp; Gold</span>
+          <h2 id="gifts-heading" class="section-title">Christmas Gift Surprises</h2>
+          <p class="section-lead">Three special presents, wrapped with love. Open the gifts made especially for Mother, Father, and Sister.</p>
+        </div>
+
+        <div class="gifts-grid gs-reveal" id="gifts-grid">
+          <!-- 6 interactive gift boxes rendered by js/gifts.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: CHRISTMAS WISH GENERATOR
+         ===================================================================== -->
+    <section id="wishes" class="section wishes-section" aria-labelledby="wishes-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Personalized Keepsake Greeting</span>
+          <h2 id="wishes-heading" class="section-title">Send a Little Christmas Magic</h2>
+          <p class="section-lead">Craft an heirloom Christmas greeting card tailored to someone special, ready to copy or share.</p>
+        </div>
+
+        <div class="wish-studio glass-gold gs-reveal">
+          <form id="wish-form" class="wish-form" novalidate>
+            <div class="wish-input-group">
+              <label for="wish-name-input" class="sr-only">Recipient's Name</label>
+              <input
+                type="text"
+                id="wish-name-input"
+                class="wish-input"
+                placeholder="Enter a loved one's name (e.g., Clara)"
+                maxlength="48"
+                autocomplete="off"
+              />
+              <button type="submit" id="generate-wish-btn" class="btn-primary-gold">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span>Generate My Wish</span>
+              </button>
+            </div>
+            <p class="wish-form-hint" id="wish-form-hint">Choose a name and unveil an original midnight Christmas blessing.</p>
+          </form>
+
+          <article class="wish-card" id="wish-card" aria-live="polite">
+            <div class="wish-card-corner tl" aria-hidden="true"></div>
+            <div class="wish-card-corner tr" aria-hidden="true"></div>
+            <div class="wish-card-corner bl" aria-hidden="true"></div>
+            <div class="wish-card-corner br" aria-hidden="true"></div>
+
+            <div class="wish-wax-seal" aria-hidden="true">
+              <span>SM</span>
+            </div>
+            <p class="wish-salutation" id="wish-salutation">Dearest Friend,</p>
+            <blockquote class="wish-body" id="wish-body">
+              May the quiet hush of midnight snow carry warmth to your hearth, wonder to your eyes, and golden joy into every morning of the coming year.
+            </blockquote>
+            <p class="wish-signature" id="wish-signature">— Sent with Christmas Magic</p>
+
+            <div class="wish-card-actions">
+              <button type="button" id="copy-wish-btn" class="btn-ghost-gold">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-wish-label">Copy Wish</span>
+              </button>
+              <button type="button" id="share-wish-btn" class="btn-ghost-gold">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span>Share Wish</span>
+              </button>
+            </div>
+            <p class="wish-status" id="wish-status" role="status"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: FESTIVE CHRISTMAS GALLERY
+         ===================================================================== -->
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">Winter Light &amp; Wonder</span>
+          <h2 id="gallery-heading" class="section-title">Festive Christmas Gallery</h2>
+          <p class="section-lead">Curated scenes of midnight evergreens, alpine villages, reindeer, and candlelit celebration.</p>
+        </div>
+
+        <div class="gallery-grid gs-reveal" id="gallery-grid">
+          <!-- 8 high-res gallery cards rendered by js/gallery.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: FINAL CHRISTMAS CELEBRATION SECTION
+         ===================================================================== -->
+    <section id="celebration" class="section celebration-section" aria-labelledby="celebration-heading">
+      <div class="celebration-glow" aria-hidden="true"></div>
+      <div class="container celebration-inner gs-reveal">
+        <!-- Large Glowing Christmas Star -->
+        <div class="finale-star-wrap" id="finale-star-wrap" aria-hidden="true">
+          <div class="finale-star-rays"></div>
+          <svg class="finale-star-svg" viewBox="0 0 120 120" width="120" height="120">
+            <defs>
+              <radialGradient id="finaleStarCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="35%" stop-color="#FFE6A3" />
+                <stop offset="75%" stop-color="#D4A64A" />
+                <stop offset="100%" stop-color="#9B6E1D" />
+              </radialGradient>
+            </defs>
+            <path d="M60 4 L71 42 L110 44 L78 68 L90 108 L60 84 L30 108 L42 68 L10 44 L49 42 Z" fill="url(#finaleStarCore)" />
+            <path d="M60 16 L64 52 L100 60 L64 68 L60 104 L56 68 L20 60 L56 52 Z" fill="#FFFFFF" opacity="0.55" />
+          </svg>
+        </div>
+
+        <h2 id="celebration-heading" class="celebration-title">May Your Christmas Be Filled With Magic</h2>
+        <p class="celebration-subtitle">May the warmth of Christmas stay with you throughout the year.</p>
+
+        <button type="button" id="celebrate-btn" class="btn-primary-gold btn-large">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span>Celebrate Christmas</span>
+        </button>
+
+        <div class="celebration-greeting glass-gold hidden" id="celebration-greeting" role="status">
+          <p class="celebration-greeting-title">Merry Christmas &amp; Joyous New Year</p>
+          <p class="celebration-greeting-text">May starlight guide every journey and warmth fill every home tonight.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Santa<span class="gold-accent">Magic</span></p>
+      <p class="footer-credit">Made with Christmas Magic. &bull; Festive Medley: Kevin MacLeod (CC BY 3.0 / 4.0)</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Gallery Lightbox Modal -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery lightbox">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <span id="lightbox-counter" class="lightbox-counter">1 / 8</span>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Christmas Music & Sound Control Dock -->
+  <aside class="audio-dock glass-gold" id="audio-dock" aria-label="Christmas Music and Sound Controls">
+    <button type="button" id="music-toggle-btn" class="audio-btn audio-play-btn" aria-label="Play Christmas music" title="Play / Pause Christmas Music">
+      <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg class="icon-pause hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </button>
+
+    <div class="audio-meta">
+      <div class="audio-bars" id="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="audio-text">
+        <span class="audio-title" id="audio-track-title">Christmas Medley Remix</span>
+        <span class="audio-state" id="audio-state-label">Click to Play</span>
+      </div>
+    </div>
+
+    <div class="audio-volume-wrap">
+      <button type="button" id="music-next-btn" class="audio-btn" aria-label="Next Christmas carol" title="Next Carol in Medley">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M6 6l8.5 6L6 18V6zm10 0h2v12h-2V6z" />
+        </svg>
+      </button>
+      <button type="button" id="mute-toggle-btn" class="audio-btn" aria-label="Mute or unmute audio" title="Mute / Unmute">
+        <svg class="icon-unmuted" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-muted hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+          <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+          <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+        </svg>
+      </button>
+      <label for="volume-slider" class="sr-only">Music Volume</label>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="65" aria-label="Music volume" />
+    </div>
+  </aside>
+
+  <!-- Vendor Scripts (Local UMD builds — work on both file:// and http://) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+
+  <!-- SantaMagic Modular Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/santa3d.js"></script>
+  <script src="js/village.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/gifts.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/celebration.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
